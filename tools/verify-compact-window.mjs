@@ -1,4 +1,4 @@
-/** 真实 pi + 已安装的 Smart Compact，模型响应为 fixture，全程不消耗上游配额。 */
+/** 真实 pi + 已安装的 Smart Compact，模型响应为固定测试样本，全程不消耗上游配额。 */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -108,7 +108,7 @@ try {
   assert.deepEqual(resourceLoader.getExtensions().errors, []);
   const manager = SessionManager.inMemory(agentDir);
   const fixtureModel = { ...definition, provider: "v2ex", api: "openai-completions" };
-  // 历史输入及用量都是固定 fixture；从持久化入口恢复给真实 pi。
+  // 历史输入及用量都是固定测试样本；从持久化入口恢复给真实 pi。
   for (let i = 0; i < 24; i++) {
     manager.appendMessage({ role: "user", content: "Implement a V2EX quota monitor. Use TypeScript. Keep models.json unchanged.\n" +
       "The quota monitor design is documented. Implementation is pending. Use the existing pi compaction lifecycle.\n".repeat(120), timestamp: Date.now() });
@@ -170,7 +170,7 @@ try {
   assert.deepEqual(errors, []);
   assert.equal(stopped, false, "验收超时");
   console.log("通过：临时窗口、关闭恢复、切换模型、重载恢复及 Smart Compact 自动应用；模型和 pi 设置文件保持原样。");
-  console.log("边界：使用真实 pi 和 Smart Compact，模型响应为 fixture，未请求 V2EX 上游。");
+  console.log("边界：使用真实 pi 和 Smart Compact，模型响应为固定测试样本，未请求 V2EX 上游。");
 } finally {
   clearTimeout(timer);
   session?.dispose();

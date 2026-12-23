@@ -387,7 +387,7 @@ npm run verify:compact-recovery
 
 它使用真实 pi 和已安装的 Smart Compact，验证命令、恢复、模型切换、重载及摘要自动应用。
 `verify:compact-recovery` 额外演出自动压缩失败、配额等待、重载恢复和任务续跑。
-模型响应使用固定 fixture，全程使用临时 agent 目录，不消耗上游配额。
+模型响应使用固定测试样本，全程使用临时 agent 目录，不消耗上游配额。
 可用 `SMART_COMPACT_EXTENSION` 指定 Smart Compact 的 `dist/index.js` 路径。
 这项验收证明扩展间的配合，V2EX 上游的摘要质量与可用性需在实际使用中观察。
 
